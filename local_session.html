@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalStorage & SessionStorage Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #f0f0f0;
+    }
+    .container {
+      background: white;
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 80%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 8px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .local { background-color: #4CAF50; color: white; }
+    .session { background-color: #2196F3; color: white; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Local and session</h2>
+    <input type="text" id="dataInput" placeholder="Enter some text" />
+
+    <div>
+      <button class="local" onclick="saveLocal()">Save to Local</button>
+      <button class="local" onclick="getLocal()">Get from Local</button>
+    </div>
+    <div>
+      <button class="session" onclick="saveSession()">Save to Session</button>
+      <button class="session" onclick="getSession()">Get from Session</button>
+    </div>
+
+    <p id="output"></p>
+  </div>
+
+  <script>
+    function saveLocal() {
+      const value = document.getElementById("dataInput").value;
+      localStorage.setItem("myData", value);
+      alert("Saved in LocalStorage!");
+    }
+
+    function getLocal() {
+      const storedValue = localStorage.getItem("myData");
+      document.getElementById("output").textContent = "LocalStorage Value: " + (storedValue || "No data found");
+    }
+
+    function saveSession() {
+      const value = document.getElementById("dataInput").value;
+      sessionStorage.setItem("mySessionData", value);
+      alert("Saved in SessionStorage!");
+    }
+
+    function getSession() {
+      const storedValue = sessionStorage.getItem("mySessionData");
+      document.getElementById("output").textContent = "SessionStorage Value: " + (storedValue || "No data found");
+    }
+  </script>
+
+</body>
+</html>
